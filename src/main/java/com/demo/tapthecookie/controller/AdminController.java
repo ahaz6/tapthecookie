@@ -13,11 +13,6 @@ import java.util.Base64;
 @Controller
 public class AdminController {
 
-    /**
-     * ⚠️ ACHTUNG: Dieser Endpoint ist ABSICHTLICH UNSICHER.
-     * Er demonstriert eine Insecure Deserialization Schwachstelle (OWASP A08:2021).
-     * NIEMALS in Produktion verwenden!
-     */
     @GetMapping("/admin/session")
     @ResponseBody
     public String deserializeSession(HttpServletRequest request) {

@@ -16,11 +16,6 @@ import java.util.Base64;
 @Controller
 public class AdminController {
 
-    /**
-     * ⚠️ ACHTUNG: Dieser Endpoint ist ABSICHTLICH UNSICHER.
-     * Er demonstriert eine Insecure Deserialization Schwachstelle (OWASP A08:2021).
-     * NIEMALS in Produktion verwenden!
-     */
     @GetMapping("/admin/session")
     @ResponseBody
     public String deserializeSession(HttpServletRequest request) {
@@ -32,7 +27,7 @@ public class AdminController {
                 try {
                     byte[] data = Base64.getDecoder().decode(cookie.getValue());
 
-                    // ✅ FIX: Whitelist – nur eigene Klassen erlaubt
+                    // Hier ist der FIX!
                     ObjectInputStream ois = new ObjectInputStream(
                             new ByteArrayInputStream(data)
                     ) {
